@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRID.PINK — Практичные сайты под ключ от 2 000 ₽ | РФ и СНГ</title>
+<meta name="description" content="GRID.PINK — разработка практичных и недорогих сайтов под ключ для РФ и СНГ. Бюджет от 2 000 ₽, обучение «создай сам», чек-лист запуска.">
+<style>
+:root{
+  --accent:#ff006e;
+  --accent-hover:#d9005d;
+  --bg-light:#f5f4f0;
+  --surface-light:#ffffff;
+  --ink-light:#111113;
+  --muted-light:#5b5b63;
+  --border-light:#d8d6cf;
+  --bg-dark:#0d0d0f;
+  --surface-dark:#16161a;
+  --ink-dark:#f4f4f6;
+  --muted-dark:#9a9aa6;
+  --border-dark:#2a2a32;
+  --radius:6px;
+  --bg:var(--bg-light);
+  --surface:var(--surface-light);
+  --ink:var(--ink-light);
+  --muted:var(--muted-light);
+  --border:var(--border-light);
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:var(--bg-dark);
+  --surface:var(--surface-dark);
+  --ink:var(--ink-dark);
+  --muted:var(--muted-dark);
+  --border:var(--border-dark);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(to right,color-mix(in srgb,var(--border) 35%,transparent) 1px,transparent 1px),
+                   linear-gradient(to bottom,color-mix(in srgb,var(--border) 35%,transparent) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)}
+
+/* Header */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:64px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:900;font-size:1.15rem;letter-spacing:-.03em;text-transform:uppercase;
+}
+.brand-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;
+}
+.nav{display:flex;align-items:center;gap:18px;font-size:.9rem;font-weight:500}
+.nav a:hover{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 16px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--surface);cursor:pointer;font-weight:600;font-size:.9rem;
+  transition:border-color .15s,background .15s,color .15s,transform .1s;
+}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-sm{padding:6px 12px;font-size:.82rem}
+.icon-btn{width:38px;height:38px;padding:0}
+.burger{display:none}
+
+/* Crop marks box */
+.crop-box{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+}
+.crop-box::before,.crop-box::after,.crop-inner::before,.crop-inner::after{
+  content:"";position:absolute;width:14px;height:14px;pointer-events:none;
+}
+.crop-box::before{top:8px;left:8px;border-top:2px solid var(--muted);border-left:2px solid var(--muted)}
+.crop-box::after{top:8px;right:8px;border-top:2px solid var(--accent);border-right:2px solid var(--accent)}
+.crop-inner::before{bottom:8px;left:8px;border-bottom:2px solid var(--muted);border-left:2px solid var(--muted)}
+.crop-inner::after{bottom:8px;right:8px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
+
+/* Sections */
+section{padding:56px 0;border-bottom:1px solid var(--border)}
+.sec-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:16px;margin-bottom:28px;
+}
+.sec-tag{
+  font-family:var(--mono);font-size:.75rem;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--accent);margin-bottom:6px;display:block;
+}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:.98;letter-spacing:-.04em;font-weight:900}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+
+.web-mark{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:900;font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.05em;line-height:1;
+  margin-bottom:16px;
+}
+.web-mark .dot{width:.34em;height:.34em;border-radius:50%;background:var(--accent);display:inline-block;margin-top:.12em}
+
+/* Grids & Cards */
+.grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;
+}
+.card-highlight{border-color:var(--accent)}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:3px;
+  font-family:var(--mono);font-size:.75rem;border:1px solid var(--border);width:fit-content;
+}
+.badge-accent{border-color:var(--accent);color:var(--accent)}
+.price{font-family:var(--mono);font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.list-clean{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
+.list-clean li::before{content:"— ";color:var(--accent);font-weight:700}
+
+/* Forms & Inputs */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-family:var(--mono)}
+.input,.select,.textarea{
+  width:100%;padding:10px 12px;border-radius:var(--radius);
+  border:1px solid var(--border);background:var(--bg);color:var(--ink);
+  outline:none;transition:border-color .15s;
+}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent)}
+.textarea{min-height:86px;resize:vertical}
+.range{width:100%;accent-color:var(--accent);cursor:pointer}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:7px 12px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--bg);font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.active-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Checklist */
+.progress-track{
+  height:10px;background:var(--bg);border:1px solid var(--border);
+  border-radius:99px;overflow:hidden;margin:12px 0 18px;
+}
+.progress-fill{height:100%;background:var(--accent);width:0%;transition:width .25s ease}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px;
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);cursor:pointer;
+}
+.check-item input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.check-item.done{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.check-item.done strong{text-decoration:line-through;color:var(--muted)}
+
+/* Portfolio & Honor board */
+.honor-strip{
+  border:1px solid var(--accent);border-radius:var(--radius);padding:18px;
+  background:color-mix(in srgb,var(--accent) 5%,var(--surface));margin-bottom:22px;
+}
+.empty-box{
+  border:1px dashed var(--border);border-radius:var(--radius);padding:28px;
+  text-align:center;color:var(--muted);background:var(--surface);
+}
+
+/* Modal / Cabinet */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.62);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:980px;max-height:90vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:18px}
+.tab-btn{
+  padding:7px 12px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:.84rem;font-weight:600;
+}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.alert{
+  padding:12px 14px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--bg);font-size:.86rem;line-height:1.45;
+}
+.alert-accent{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.table-list{display:flex;flex-direction:column;gap:10px}
+.table-row{
+  border:1px solid var(--border);border-radius:var(--radius);padding:12px;
+  background:var(--bg);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:200;
+  background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:var(--radius);
+  border-left:4px solid var(--accent);font-size:.88rem;font-weight:600;
+  display:none;max-width:340px;box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+.toast.show{display:block}
+footer{padding:36px 0;font-size:.88rem;color:var(--muted)}
+
+@media(max-width:920px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .nav{
+    display:none;position:absolute;top:64px;left:0;right:0;
+    background:var(--surface);border-bottom:1px solid var(--border);
+    flex-direction:column;align-items:flex-start;padding:16px 20px;gap:12px;
+  }
+  .nav.open{display:flex}
+  .burger{display:inline-flex}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span id="hdrBrand">GRID.PINK</span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#calc">Калькулятор</a>
+      <a href="#tariffs">Тарифы</a>
+      <a href="#checklist">Чек-лист</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#training">Обучение</a>
+      <a href="#order">Заявка</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">◐</button>
+      <button class="btn btn-primary btn-sm" id="openCabinetBtn">Кабинет</button>
+      <button class="btn icon-btn burger" id="burgerBtn" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO + CALCULATOR -->
+  <section id="calc">
+    <div class="container grid-2">
+      <div class="crop-box">
+        <div class="crop-inner">
+          <div class="web-mark"><span>WEB</span><span class="dot"></span></div>
+          <span class="badge badge-accent mono" id="heroGeo">РФ И СНГ · ПОД КЛЮЧ ОТ 2 000 ₽</span>
+          <h1 style="margin:14px 0 12px" id="heroTitle">Практичные сайты без лишней воды и переплат</h1>
+          <p class="muted" id="heroSubtitle" style="margin-bottom:20px;max-width:52ch">
+            Адаптируем формат под ваш реальный бюджет: от мини-визитки за 2 000 ₽ до полноценного сайта, доработок и обучения «создай сам».
+          </p>
+          <div class="chip-row" style="margin-bottom:22px">
+            <a href="#order" class="btn btn-accent">Оставить заявку</a>
+            <a href="#tariffs" class="btn">Смотреть тарифы</a>
+          </div>
+          <div class="table-row" style="font-size:.86rem">
+            <a id="linkPhone" href="tel:+79649355255" class="mono"><strong>+7 (964) 935-52-55</strong></a>
+            <div style="display:flex;gap:12px">
+              <a id="linkTg" href="https://t.me/GRIDPINK" target="_blank" rel="noopener" class="accent mono">Telegram</a>
+              <a id="linkIg" href="https://www.instagram.com/grid.pink/" target="_blank" rel="noopener" class="mono">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <span class="sec-tag">01 / Калькулятор бюджета</span>
+            <h2>Подбор формата</h2>
+          </div>
+          <span class="badge mono">от 2 000 ₽</span>
+        </div>
+
+        <div class="field">
+          <label>Задача</label>
+          <div class="chip-row" id="calcTaskChips">
+            <button type="button" class="chip active" data-task="landing" data-min="2000">Лендинг / Визитка</button>
+            <button type="button" class="chip" data-task="multi" data-min="8000">Многостраничный</button>
+            <button type="button" class="chip" data-task="shop" data-min="14000">Каталог / Магазин</button>
+            <button type="button" class="chip" data-task="fix" data-min="2000">Доработки</button>
+            <button type="button" class="chip" data-task="learn" data-min="3500">Обучение «Создай сам»</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Сроки</label>
+          <div class="chip-row" id="calcSpeedChips">
+            <button type="button" class="chip active" data-speed="normal">Стандарт (3–10 дней)</button>
+            <button type="button" class="chip" data-speed="fast">Срочно (1–2 дня)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="row-between">
+            <label for="calcBudget">Ваш ориентир бюджета</label>
+            <strong class="mono accent" id="calcBudgetDisplay">6 000 ₽</strong>
+          </div>
+          <input type="range" id="calcBudget" class="range" min="2000" max="50000" step="500" value="6000">
+          <div class="chip-row" style="margin-top:6px">
+            <button type="button" class="btn btn-sm calc-preset" data-val="2000">2 000 ₽</button>
+            <button type="button" class="btn btn-sm calc-preset" data-val="6500">6 500 ₽</button>
+            <button type="button" class="btn btn-sm calc-preset" data-val="14000">14 000 ₽</button>
+            <button type="button" class="btn btn-sm calc-preset" data-val="25000">25 000 ₽</button>
+          </div>
+        </div>
+
+        <div class="alert alert-accent" id="calcResultBox"></div>
+        <button type="button" class="btn btn-primary" id="calcApplyBtn">Оформить заявку с этим расчётом →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICES & TARIFFS -->
+  <section id="tariffs">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">02 / Услуги и тарифы</span>
+          <h2>Честные форматы под любой бюджет</h2>
+        </div>
+      </div>
+      <div class="grid-auto" id="tariffsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE CHECKLIST -->
+  <section id="checklist">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">03 / Чек-лист запуска</span>
+          <h2>Проверка готовности сайта</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="mono"><strong id="checkPercent">0%</strong> (<span id="checkCount">0/0</span>)</span>
+          <button type="button" class="btn btn-sm" id="resetChecklistBtn">Сбросить</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="checkProgress"></div></div>
+      <div class="grid-2" id="checklistGrid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px"></div>
+    </div>
+  </section>
+
+  <!-- 4. PORTFOLIO & HONOR BOARD -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">04 / Портфолио и Доска почёта</span>
+          <h2>Выполненные проекты</h2>
+        </div>
+        <div class="chip-row" id="portfolioFilters">
+          <button type="button" class="chip active" data-filter="all">Все</button>
+          <button type="button" class="chip" data-filter="Лендинг">Лендинг</button>
+          <button type="button" class="chip" data-filter="Многостраничный">Многостраничный</button>
+          <button type="button" class="chip" data-filter="Магазин">Магазин</button>
+          <button type="button" class="chip" data-filter="Доработка">Доработка</button>
+        </div>
+      </div>
+
+      <div id="honorBoardWrap"></div>
+      <div id="portfolioGrid" class="grid-auto"></div>
+      <div class="alert" style="margin-top:18px">
+        <div class="row-between">
+          <span><strong>Управление кейсами:</strong> добавляйте проекты, редактируйте карточки и закрепляйте лучшие работы на «Доске почёта».</span>
+          <button type="button" class="btn btn-sm" id="openAdminPortfolioBtn">Управлять в кабинете</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TRAINING -->
+  <section id="training">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">05 / Обучение «Создай сам»</span>
+          <h2>Соберите свой сайт без агентства</h2>
+        </div>
+        <button type="button" class="btn btn-accent" id="enrollTrainingBtn">Записаться на обучение</button>
+      </div>
+      <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <div class="card">
+          <span class="badge mono">Шаг 01</span>
+          <h3>Структура и оффер</h3>
+          <p class="muted" style="font-size:.9rem">Составляем понятные блоки под клиента: заголовок, выгоды, цены и призыв без воды.</p>
+        </div>
+        <div class="card">
+          <span class="badge mono">Шаг 02</span>
+          <h3>Сборка и адаптив</h3>
+          <p class="muted" style="font-size:.9rem">Разбираем удобный инструмент или чистый HTML-шаблон, настраиваем отображение на телефонах.</p>
+        </div>
+        <div class="card">
+          <span class="badge mono">Шаг 03</span>
+          <h3>Домен, формы и 152-ФЗ</h3>
+          <p class="muted" style="font-size:.9rem">Подключаем свой домен, SSL-сертификат, заявки в Telegram и корректное согласие на ПДн.</p>
+        </div>
+        <div class="card">
+          <span class="badge mono">Шаг 04</span>
+          <h3>Запуск и метрика</h3>
+          <p class="muted" style="font-size:.9rem">Проверяем сайт по чек-листу, ставим счётчик аналитики и передаём вам полный контроль.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ORDER FORM + TELEGRAM -->
+  <section id="order">
+    <div class="container grid-2">
+      <div>
+        <span class="sec-tag">06 / Заявка и связь</span>
+        <h2 style="margin-bottom:12px">Обсудим задачу и бюджет</h2>
+        <p class="muted" style="margin-bottom:18px">
+          Отправьте заявку через форму — она сохранится в личном кабинете и уйдёт в Telegram (если настроен Bot API и Chat ID), либо сразу откроется готовый текст сообщения для отправки в <strong>@GRIDPINK</strong>.
+        </p>
+        <div class="card" style="gap:10px">
+          <div class="row-between"><span>Телефон</span><a id="ordPhone" href="tel:+79649355255" class="mono"><strong>+7 (964) 935-52-55</strong></a></div>
+          <div class="row-between"><span>Telegram</span><a id="ordTg" href="https://t.me/GRIDPINK" target="_blank" rel="noopener" class="mono accent">https://t.me/GRIDPINK</a></div>
+          <div class="row-between"><span>Instagram</span><a id="ordIg" href="https://www.instagram.com/grid.pink/" target="_blank" rel="noopener" class="mono">instagram.com/grid.pink</a></div>
+          <div class="row-between"><span>Минимальный старт</span><span class="mono badge">от 2 000 ₽</span></div>
+        </div>
+      </div>
+
+      <form class="card" id="orderForm">
+        <div class="field">
+          <label for="ordName">Ваше имя *</label>
+          <input class="input" id="ordName" required placeholder="Например, Алексей">
+        </div>
+        <div class="field">
+          <label for="ordContact">Контакт (Telegram @ник или телефон) *</label>
+          <input class="input" id="ordContact" required placeholder="+7... или @username">
+        </div>
+        <div class="field">
+          <label for="ordBudget">Ориентировочный бюджет (₽)</label>
+          <input class="input" id="ordBudget" type="number" min="2000" step="500" value="6000">
+        </div>
+        <div class="field">
+          <label for="ordComment">Комментарий / задача</label>
+          <textarea class="textarea" id="ordComment" placeholder="Какой сайт нужен, ниша, сроки или ссылка на текущий проект..."></textarea>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:10px;font-size:.84rem;cursor:pointer;margin-bottom:14px">
+          <input type="checkbox" id="ordPdn" required style="margin-top:3px;accent-color:var(--accent)">
+          <span>Я согласен(на) на обработку персональных данных (ПДн) в соответствии с политикой конфиденциальности для ответа по заявке.</span>
+        </label>
+        <div class="chip-row">
+          <button type="submit" class="btn btn-accent">Отправить заявку</button>
+          <button type="button" class="btn" id="ordDirectTgBtn">Сразу в t.me/GRIDPINK</button>
+        </div>
+        <div id="orderFallbackBox" class="alert" style="display:none;margin-top:14px"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container row-between">
+    <div>
+      <strong class="brand" style="font-size:1rem"><span class="brand-dot"></span> <span id="ftrBrand">GRID.PINK</span></strong>
+      <span class="muted" style="margin-left:10px">РФ и СНГ · Сайты от 2 000 ₽</span>
+    </div>
+    <div class="mono" style="font-size:.82rem">
+      <span id="ftrYear"></span> · Данные сохраняются локально в браузере
+    </div>
+  </div>
+</footer>
+
+<!-- PERSONAL CABINET MODAL -->
+<div class="modal-backdrop" id="cabinetModal" aria-hidden="true">
+  <div class="modal">
+    <div class="row-between" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="brand-dot"></span>
+        <h2 id="cabTitle">Личный кабинет</h2>
+        <span class="badge badge-accent mono" id="cabRoleBadge" style="display:none"></span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-sm" id="logoutBtn" style="display:none">Выйти</button>
+        <button type="button" class="btn btn-sm" id="closeCabinetBtn">✕ Закрыть</button>
+      </div>
+    </div>
+
+    <!-- AUTH SCREEN -->
+    <div id="authView">
+      <div class="grid-2" style="gap:18px;grid-template-columns:1fr">
+        <form class="card" id="loginForm">
+          <h3>Вход по логину и паролю</h3>
+          <p class="muted" style="font-size:.86rem">Проверка пароля выполняется через криптографический хэш SHA-256, сессия хранится локально.</p>
+          <div class="field">
+            <label for="loginInput">Логин</label>
+            <input class="input" id="loginInput" required placeholder="Введите логин" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="passInput">Пароль</label>
+            <input class="input" id="passInput" type="password" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-accent">Войти</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- CLIENT VIEW -->
+    <div id="clientView" style="display:none">
+      <div class="grid-3" style="margin-bottom:18px">
+        <div class="card">
+          <span class="sec-tag">Выбранный тариф</span>
+          <strong id="cliTariffName">Не выбран</strong>
+          <a href="#tariffs" class="btn btn-sm" onclick="closeCabinet()">Выбрать тариф</a>
+        </div>
+        <div class="card">
+          <span class="sec-tag">Чек-лист запуска</span>
+          <strong class="mono" id="cliCheckStatus">0 / 0</strong>
+          <a href="#checklist" class="btn btn-sm" onclick="closeCabinet()">Открыть чек-лист</a>
+        </div>
+        <div class="card">
+          <span class="sec-tag">Всего заявок</span>
+          <strong class="mono" id="cliReqCount">0</strong>
+          <a href="#order" class="btn btn-sm" onclick="closeCabinet()">Новая заявка</a>
+        </div>
+      </div>
+      <h3 style="margin-bottom:10px">Мои заявки и статусы</h3>
+      <div id="clientRequestsList" class="table-list"></div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="adminView" style="display:none">
+      <div class="tabs" id="adminTabs">
+        <button type="button" class="tab-btn active" data-tab="admRequests">Заявки</button>
+        <button type="button" class="tab-btn" data-tab="admPortfolio">Портфолио и Почёт</button>
+        <button type="button" class="tab-btn" data-tab="admTariffs">Тарифы</button>
+        <button type="button" class="tab-btn" data-tab="admContent">Тексты и Контакты</button>
+        <button type="button" class="tab-btn" data-tab="admTheme">Темы и Цвета</button>
+        <button type="button" class="tab-btn" data-tab="admSystem">Telegram / JSON / Сброс</button>
+      </div>
+
+      <div id="admRequests" class="adm-pane"></div>
+      <div id="admPortfolio" class="adm-pane" style="display:none"></div>
+      <div id="admTariffs" class="adm-pane" style="display:none"></div>
+      <div id="admContent" class="adm-pane" style="display:none"></div>
+      <div id="admTheme" class="adm-pane" style="display:none"></div>
+      <div id="admSystem" class="adm-pane" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'gridpink_state_v2';
+  const SESSION_KEY = 'gridpink_session_v2';
+  const THEME_KEY = 'gridpink_theme_v1';
+
+  /* Pure JS SHA-256 (works on file://, http:// and https://) */
+  function sha256(str){
+    const bytes = new TextEncoder().encode(str);
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 8) >> 6 << 6) + 64;
+    const padded = new Uint8Array(padLen);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    const view = new DataView(padded.buffer);
+    view.setUint32(padLen - 4, bitLen >>> 0, false);
+    view.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+
+    const W = new Uint32Array(64);
+    const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+    for(let i = 0; i < padLen; i += 64){
+      for(let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+      for(let t = 16; t < 64; t++){
+        const s0 = rotr(7, W[t-15]) ^ rotr(18, W[t-15]) ^ (W[t-15] >>> 3);
+        const s1 = rotr(17, W[t-2]) ^ rotr(19, W[t-2]) ^ (W[t-2] >>> 10);
+        W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for(let t = 0; t < 64; t++){
+        const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+        const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+    }
+    return H.map(x => x.toString(16).padStart(8,'0')).join('');
+  }
+
+  function defaultState(){
+    return {
+      brand: 'GRID.PINK',
+      geo: 'РФ И СНГ · ПОД КЛЮЧ ОТ 2 000 ₽',
+      heroTitle: 'Практичные сайты без лишней воды и переплат',
+      heroSubtitle: 'Адаптируем формат под ваш реальный бюджет: от мини-визитки за 2 000 ₽ до полноценного сайта, доработок и обучения «создай сам».',
+      contacts: {
+        phone: '+7 (964) 935-52-55',
+        phoneHref: 'tel:+79649355255',
+        telegram: 'https://t.me/GRIDPINK',
+        instagram: 'https://www.instagram.com/grid.pink/'
+      },
+      themeVars: {
+        accent: '#ff006e',
+        bgLight: '#f5f4f0',
+        bgDark: '#0d0d0f',
+        radius: 6
+      },
+      tariffs: [
+        {id:'t1', title:'Мини-сайт / Визитка', price:2000, tag:'Старт', desc:'Быстрый запуск в сеть: 1–2 блока, контакты и форма заявки в Telegram.', features:['Срок 1–2 дня','Мобильная адаптация','Заявки в Telegram']},
+        {id:'t2', title:'Практичный лендинг', price:6500, tag:'Популярный', desc:'Продающая структура под рекламу: выгоды, квиз/калькулятор, базовая SEO.', features:['Анализ ниши','До 7 экранов','Метрика и цели']},
+        {id:'t3', title:'Сайт под ключ / Каталог', price:14000, tag:'Бизнес', desc:'Многостраничник или каталог товаров с удобной навигацией и формами.', features:['Каталог/услуги','Фильтры и карточки','Настройка домена и SSL']},
+        {id:'t4', title:'Доработки и правки', price:2000, tag:'Сервис', desc:'Ускорение загрузки, правка вёрстки на мобильных, подключение форм и аналитики.', features:['Аудит ошибок','Чистый код','Быстрый фикс']},
+        {id:'t5', title:'Обучение «Создай сам»', price:3500, tag:'Обучение', desc:'Индивидуальная практика: соберёте свой первый сайт и научитесь его обновлять.', features:['Личный разбор','Домен + хостинг','Чек-лист запуска']}
+      ],
+      checklist: [
+        {id:'c1', title:'Домен и HTTPS (SSL)', hint:'Подключён собственный домен, работает замочек без предупреждений.', done:false},
+        {id:'c2', title:'Мобильная адаптация', hint:'Текст читается без зума, кнопки нажимаются удобно, нет горизонтального скролла.', done:false},
+        {id:'c3', title:'Формы и уведомления', hint:'Тестовая заявка доходит в Telegram/почту, есть экран подтверждения.', done:false},
+        {id:'c4', title:'Скорость загрузки', hint:'Изображения сжаты, шрифты и скрипты не тормозят первый экран.', done:false},
+        {id:'c5', title:'Аналитика и цели', hint:'Установлена Яндекс.Метрика / GA4, настроены цели на клик и отправку формы.', done:false},
+        {id:'c6', title:'ПДн и 152-ФЗ', hint:'Есть чекбокс согласия под формой и страница/текст политики конфиденциальности.', done:false}
+      ],
+      portfolio: [
+        {id:'p1', title:'Шаблон-пример: Локальный сервис / Авто', format:'Лендинг', niche:'Услуги / РФ', budget:'6 500 ₽', result:'Пример карточки кейса (удалите в админке)', url:'', honor:true},
+        {id:'p2', title:'Шаблон-пример: Каталог мастера', format:'Магазин', niche:'Товары / СНГ', budget:'12 000 ₽', result:'Пример карточки кейса (удалите в админке)', url:'', honor:false}
+      ],
+      requests: [],
+      clientData: {
+        selectedTariff: ''
+      },
+      telegram: {
+        botToken: '9196729954:AAG3qXejFMEUgvbocdd5tWsYhpXLN5J_gjY',
+        chatId: ''
+      },
+      users: [
+        {login:'client', role:'client', passHash:sha256('client123')},
+        {login:'kioklv', role:'admin', passHash:sha256('giografia228')}
+      ]
+    };
+  }
+
+  let state = loadState();
+  let session = loadSession();
+  let activeFilter = 'all';
+  let calcState = {task:'landing', taskLabel:'Лендинг / Визитка', speed:'normal', budget:6000};
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed);
+    }catch(e){
+      return defaultState();
+    }
+  }
+  function saveState(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+  function loadSession(){
+    try{
+      return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    }catch(e){return null;}
+  }
+  function saveSession(s){
+    session = s;
+    if(s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtRub = n => Number(n || 0).toLocaleString('ru-RU') + ' ₽';
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  /* Theme & CSS vars */
+  function applyTheme(theme){
+    const th = theme || localStorage.getItem(THEME_KEY) || 'light';
+    document.documentElement.setAttribute('data-theme', th);
+    localStorage.setItem(THEME_KEY, th);
+    document.getElementById('themeToggle').textContent = th === 'dark' ? '☀' : '☾';
+  }
+  function applyThemeVars(){
+    const r = document.documentElement.style;
+    const v = state.themeVars || {};
+    if(v.accent) r.setProperty('--accent', v.accent);
+    if(v.bgLight) r.setProperty('--bg-light', v.bgLight);
+    if(v.bgDark) r.setProperty('--bg-dark', v.bgDark);
+    if(v.radius !== undefined) r.setProperty('--radius', v.radius + 'px');
+  }
+
+  /* Render Site */
+  function renderBrandAndContacts(){
+    document.getElementById('hdrBrand').textContent = state.brand;
+    document.getElementById('ftrBrand').textContent = state.brand;
+    document.getElementById('heroGeo').textContent = state.geo;
+    document.getElementById('heroTitle').textContent = state.heroTitle;
+    document.getElementById('heroSubtitle').textContent = state.heroSubtitle;
+    ['linkPhone','ordPhone'].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = state.contacts.phoneHref;
+      el.innerHTML = `<strong>${esc(state.contacts.phone)}</strong>`;
+    });
+    ['linkTg','ordTg'].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = state.contacts.telegram;
+      if(id === 'ordTg') el.textContent = state.contacts.telegram;
+    });
+    ['linkIg','ordIg'].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = state.contacts.instagram;
+    });
+    document.getElementById('ftrYear').textContent = '© ' + new Date().getFullYear() + ' ' + state.brand;
+  }
+
+  function renderCalculator(){
+    const b = Number(calcState.budget);
+    document.getElementById('calcBudget').value = b;
+    document.getElementById('calcBudgetDisplay').textContent = fmtRub(b);
+
+    let rec = '';
+    if(calcState.task === 'learn'){
+      rec = 'Формат: Индивидуальное обучение «Создай сам» + разбор вашего проекта.';
+    }else if(calcState.task === 'fix'){
+      rec = 'Формат: Точечные доработки, ускорение или подключение форм/метрики.';
+    }else if(b <= 3500){
+      rec = 'Формат: Мини-сайт / Визитка (1–2 экрана, контакты, быстрая форма в Telegram).';
+    }else if(b < 12000){
+      rec = 'Формат: Практичный лендинг под заявки с адаптивом и базовой SEO-настройкой.';
+    }else{
+      rec = 'Формат: Многостраничный сайт или каталог под ключ с фильтрами и аналитикой.';
+    }
+    const speedText = calcState.speed === 'fast' ? 'Ускоренный запуск (1–2 дня)' : 'Стандартный срок (3–10 дней)';
+    document.getElementById('calcResultBox').innerHTML =
+      `<strong>Рекомендация:</strong> ${esc(rec)}<br><span class="muted">Задача: ${esc(calcState.taskLabel)} · ${speedText}</span>`;
+  }
+
+  function renderTariffs(){
+    const grid = document.getElementById('tariffsGrid');
+    const selected = state.clientData?.selectedTariff;
+    grid.innerHTML = state.tariffs.map(t => {
+      const isSel = selected === t.title;
+      return `
+      <div class="card ${isSel ? 'card-highlight' : ''}">
+        <div class="row-between">
+          <span class="badge ${isSel ? 'badge-accent' : ''}">${esc(t.tag)}</span>
+          <span class="price">от ${fmtRub(t.price)}</span>
+        </div>
+        <h3>${esc(t.title)}</h3>
+        <p class="muted" style="font-size:.9rem">${esc(t.desc)}</p>
+        <ul class="list-clean">${(t.features||[]).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+        <div style="margin-top:auto;padding-top:8px">
+          <button type="button" class="btn ${isSel ? 'btn-accent' : 'btn-primary'}" style="width:100%" data-choose-tariff="${esc(t.id)}">
+            ${isSel ? '✓ Выбран в кабинете' : 'Выбрать тариф'}
+          </button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderChecklist(){
+    const list = state.checklist;
+    const done = list.filter(i => i.done).length;
+    const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+    document.getElementById('checkPercent').textContent = pct + '%';
+    document.getElementById('checkCount').textContent = `${done}/${list.length}`;
+    document.getElementById('checkProgress').style.width = pct + '%';
+
+    document.getElementById('checklistGrid').innerHTML = list.map(item => `
+      <label class="check-item ${item.done ? 'done' : ''}">
+        <input type="checkbox" data-check-id="${esc(item.id)}" ${item.done ? 'checked' : ''}>
+        <div>
+          <strong>${esc(item.title)}</strong>
+          <div class="muted" style="font-size:.84rem;margin-top:2px">${esc(item.hint)}</div>
+        </div>
+      </label>
+    `).join('');
+  }
+
+  function renderPortfolio(){
+    const honorItems = state.portfolio.filter(p => p.honor);
+    const honorWrap = document.getElementById('honorBoardWrap');
+    if(honorItems.length){
+      honorWrap.innerHTML = `
+        <div class="honor-strip">
+          <div class="row-between" style="margin-bottom:12px">
+            <strong>★ Доска почёта — закреплённые работы</strong>
+            <span class="mono badge badge-accent">${honorItems.length} шт.</span>
+          </div>
+          <div class="grid-auto">
+            ${honorItems.map(p => renderPortfolioCard(p, true)).join('')}
+          </div>
+        </div>`;
+    }else{
+      honorWrap.innerHTML = '';
+    }
+
+    const filtered = activeFilter === 'all'
+      ? state.portfolio
+      : state.portfolio.filter(p => p.format === activeFilter);
+
+    const grid = document.getElementById('portfolioGrid');
+    if(!filtered.length){
+      grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">В этом фильтре пока нет работ. Загрузите реальные проекты через кабинет администратора.</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(p => renderPortfolioCard(p, false)).join('');
+  }
+
+  function renderPortfolioCard(p, isHonor){
+    return `
+    <div class="card ${isHonor ? 'card-highlight' : ''}">
+      <div class="row-between">
+        <span class="badge">${esc(p.format)}</span>
+        <span class="mono" style="font-size:.82rem">${esc(p.budget)}</span>
+      </div>
+      <h3>${esc(p.title)}</h3>
+      <div class="muted" style="font-size:.84rem">Ниша: ${esc(p.niche)}</div>
+      <p style="font-size:.88rem">${esc(p.result)}</p>
+      ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="accent mono" style="font-size:.82rem">Открыть проект →</a>` : ''}
+    </div>`;
+  }
+
+  /* Header cabinet button */
+  function updateCabinetHeader(){
+    const btn = document.getElementById('openCabinetBtn');
+    if(!session){
+      btn.textContent = 'Кабинет';
+    }else{
+      btn.textContent = session.role === 'admin' ? `Админ (${session.login})` : `Кабинет (${session.login})`;
+    }
+  }
+
+  /* Order submission + Telegram API + Fallback */
+  function buildTelegramText(req){
+    return [
+      `Новая заявка с сайта ${state.brand}`,
+      `Имя: ${req.name}`,
+      `Контакт: ${req.contact}`,
+      `Бюджет: ${fmtRub(req.budget)}`,
+      `Комментарий: ${req.comment || '—'}`,
+      `Дата: ${req.date}`
+    ].join('\n');
+  }
+
+  async function submitOrder(e){
+    e.preventDefault();
+    const name = document.getElementById('ordName').value.trim();
+    const contact = document.getElementById('ordContact').value.trim();
+    const budget = Number(document.getElementById('ordBudget').value || 2000);
+    const comment = document.getElementById('ordComment').value.trim();
+    if(!name || !contact) return;
+
+    const req = {
+      id: 'req_' + Date.now(),
+      name, contact, budget, comment,
+      status: 'Новая',
+      owner: session ? session.login : 'guest',
+      date: new Date().toLocaleString('ru-RU')
+    };
+    state.requests.unshift(req);
+    saveState();
+
+    const text = buildTelegramText(req);
+    const tgUrl = `${state.contacts.telegram}?text=${encodeURIComponent(text)}`;
+    const fb = document.getElementById('orderFallbackBox');
+    let apiStatus = 'Заявка сохранена локально в кабинете. Для мгновенной отправки нажмите кнопку Telegram ниже.';
+
+    const token = (state.telegram?.botToken || '').trim();
+    const chatId = (state.telegram?.chatId || '').trim();
+    if(token && chatId){
+      try{
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({chat_id: chatId, text})
+        });
+        if(res.ok){
+          apiStatus = 'Заявка отправлена через Telegram Bot API и сохранена в кабинете!';
+        }else{
+          apiStatus = 'Telegram Bot API вернул ошибку — используйте быстрый переход в @GRIDPINK ниже.';
+        }
+      }catch(err){
+        apiStatus = 'Не удалось достучаться до Telegram API (CORS/сеть) — используйте быстрый переход в @GRIDPINK ниже.';
+      }
+    }
+
+    fb.style.display = 'block';
+    fb.innerHTML = `
+      <strong>${esc(apiStatus)}</strong>
+      <pre class="mono" style="white-space:pre-wrap;font-size:.78rem;margin:10px 0;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:4px">${esc(text)}</pre>
+      <div class="chip-row">
+        <a href="${esc(tgUrl)}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Отправить в Telegram</a>
+        <button type="button" class="btn btn-sm" id="copyReqTextBtn">Копировать текст</button>
+      </div>`;
+    document.getElementById('copyReqTextBtn').onclick = () => {
+      navigator.clipboard?.writeText(text);
+      showToast('Текст заявки скопирован');
+    };
+    showToast('Заявка оформлена');
+    if(session) renderCabinet();
+  }
+
+  /* Cabinet & Auth */
+  function openCabinet(adminTab){
+    document.getElementById('cabinetModal').classList.add('open');
+    document.getElementById('cabinetModal').setAttribute('aria-hidden','false');
+    renderCabinet(adminTab);
+  }
+  window.closeCabinet = function(){
+    document.getElementById('cabinetModal').classList.remove('open');
+    document.getElementById('cabinetModal').setAttribute('aria-hidden','true');
+  };
+
+  function renderCabinet(targetTab){
+    const authView = document.getElementById('authView');
+    const clientView = document.getElementById('clientView');
+    const adminView = document.getElementById('adminView');
+    const badge = document.getElementById('cabRoleBadge');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if(!session){
+      authView.style.display = 'block';
+      clientView.style.display = 'none';
+      adminView.style.display = 'none';
+      badge.style.display = 'none';
+      logoutBtn.style.display = 'none';
+      document.getElementById('cabTitle').textContent = 'Вход в кабинет';
+      return;
+    }
+
+    authView.style.display = 'none';
+    badge.style.display = 'inline-flex';
+    logoutBtn.style.display = 'inline-flex';
+    badge.textContent = session.role === 'admin' ? 'Администратор' : 'Клиент';
+    document.getElementById('cabTitle').textContent = `Кабинет · ${session.login}`;
+
+    if(session.role === 'client'){
+      clientView.style.display = 'block';
+      adminView.style.display = 'none';
+      renderClientCabinet();
+    }else{
+      clientView.style.display = 'none';
+      adminView.style.display = 'block';
+      renderAdminTabs(targetTab);
+    }
+  }
+
+  function renderClientCabinet(){
+    document.getElementById('cliTariffName').textContent = state.clientData?.selectedTariff || 'Не выбран';
+    const done = state.checklist.filter(i => i.done).length;
+    document.getElementById('cliCheckStatus').textContent = `${done} / ${state.checklist.length}`;
+    const myReqs = state.requests.filter(r => r.owner === session.login || r.owner === 'guest');
+    document.getElementById('cliReqCount').textContent = String(myReqs.length);
+    const wrap = document.getElementById('clientRequestsList');
+    if(!myReqs.length){
+      wrap.innerHTML = `<div class="empty-box">У вас пока нет отправленных заявок.</div>`;
+      return;
+    }
+    wrap.innerHTML = myReqs.map(r => `
+      <div class="table-row">
+        <div>
+          <strong>${esc(r.name)}</strong> · <span class="mono">${fmtRub(r.budget)}</span>
+          <div class="muted" style="font-size:.82rem">${esc(r.date)} · ${esc(r.comment || 'Без комментария')}</div>
+        </div>
+        <span class="badge badge-accent">${esc(r.status)}</span>
+      </div>
+    `).join('');
+  }
+
+  function renderAdminTabs(targetTab){
+    const current = targetTab || document.querySelector('#adminTabs .tab-btn.active')?.dataset.tab || 'admRequests';
+    document.querySelectorAll('#adminTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === current));
+    document.querySelectorAll('.adm-pane').forEach(p => p.style.display = p.id === current ? 'block' : 'none');
+
+    renderAdminRequests();
+    renderAdminPortfolio();
+    renderAdminTariffs();
+    renderAdminContent();
+    renderAdminTheme();
+    renderAdminSystem();
+  }
+
+  function renderAdminRequests(){
+    const el = document.getElementById('admRequests');
+    if(!state.requests.length){
+      el.innerHTML = `<div class="empty-box">Входящих заявок пока нет.</div>`;
+      return;
+    }
+    el.innerHTML = `<div class="table-list">` + state.requests.map(r => `
+      <div class="table-row">
+        <div style="flex:1;min-width:220px">
+          <strong>${esc(r.name)}</strong> (${esc(r.contact)}) · <span class="mono accent">${fmtRub(r.budget)}</span>
+          <div class="muted" style="font-size:.82rem">${esc(r.date)} · ${esc(r.comment || '—')}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select class="select" style="width:auto;padding:6px 10px" data-req-status="${esc(r.id)}">
+            ${['Новая','В работе','Готово'].map(st => `<option ${r.status===st?'selected':''}>${st}</option>`).join('')}
+          </select>
+          <button type="button" class="btn btn-sm" data-del-req="${esc(r.id)}">Удалить</button>
+        </div>
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  function renderAdminPortfolio(){
+    const el = document.getElementById('admPortfolio');
+    el.innerHTML = `
+      <form class="card" id="admAddPortForm" style="margin-bottom:16px">
+        <h3>Добавить / редактировать кейс</h3>
+        <input type="hidden" id="apId">
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>Название</label><input class="input" id="apTitle" required placeholder="Например, Сайт клиники"></div>
+          <div class="field"><label>Формат</label>
+            <select class="select" id="apFormat">
+              <option>Лендинг</option><option>Многостраничный</option><option>Магазин</option><option>Доработка</option>
+            </select>
+          </div>
+          <div class="field"><label>Ниша / Гео</label><input class="input" id="apNiche" required placeholder="Медицина / Москва"></div>
+          <div class="field"><label>Бюджет</label><input class="input" id="apBudget" required placeholder="8 500 ₽"></div>
+          <div class="field"><label>Результат / Описание</label><input class="input" id="apResult" required placeholder="Запустили за 4 дня, +32 заявки"></div>
+          <div class="field"><label>Ссылка (необязательно)</label><input class="input" id="apUrl" placeholder="https://..."></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer">
+          <input type="checkbox" id="apHonor" style="accent-color:var(--accent)"> Закрепить на «Доске почёта»
+        </label>
+        <div class="chip-row">
+          <button type="submit" class="btn btn-accent btn-sm">Сохранить кейс</button>
+          <button type="button" class="btn btn-sm" id="apClearBtn">Очистить форму</button>
+        </div>
+      </form>
+      <div class="table-list">
+        ${state.portfolio.map(p => `
+          <div class="table-row">
+            <div>
+              <strong>${esc(p.title)}</strong> <span class="badge">${esc(p.format)}</span>
+              ${p.honor ? '<span class="badge badge-accent">★ Почёт</span>' : ''}
+              <div class="muted" style="font-size:.82rem">${esc(p.niche)} · ${esc(p.budget)}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm" data-toggle-honor="${esc(p.id)}">${p.honor ? 'Снять с почёта' : 'На почёт'}</button>
+              <button type="button" class="btn btn-sm" data-edit-port="${esc(p.id)}">Изм.</button>
+              <button type="button" class="btn btn-sm" data-del-port="${esc(p.id)}">Удалить</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  function renderAdminTariffs(){
+    const el = document.getElementById('admTariffs');
+    el.innerHTML = `<div class="table-list">` + state.tariffs.map((t,idx) => `
+      <div class="card">
+        <div class="grid-3" style="gap:10px">
+          <div class="field"><label>Название</label><input class="input" data-tf-title="${idx}" value="${esc(t.title)}"></div>
+          <div class="field"><label>Цена от (₽)</label><input class="input" type="number" data-tf-price="${idx}" value="${esc(t.price)}"></div>
+          <div class="field"><label>Бейдж</label><input class="input" data-tf-tag="${idx}" value="${esc(t.tag)}"></div>
+        </div>
+        <div class="field"><label>Описание</label><input class="input" data-tf-desc="${idx}" value="${esc(t.desc)}"></div>
+        <div class="row-between">
+          <button type="button" class="btn btn-accent btn-sm" data-save-tariff="${idx}">Сохранить тариф</button>
+          <button type="button" class="btn btn-sm" data-del-tariff="${idx}">Удалить</button>
+        </div>
+      </div>
+    `).join('') + `</div>
+    <button type="button" class="btn btn-primary btn-sm" id="addTariffBtn" style="margin-top:12px">+ Добавить тариф</button>`;
+  }
+
+  function renderAdminContent(){
+    const el = document.getElementById('admContent');
+    el.innerHTML = `
+      <form class="card" id="admContentForm">
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label>Бренд</label><input class="input" id="acBrand" value="${esc(state.brand)}"></div>
+          <div class="field"><label>Бейдж гео и цены</label><input class="input" id="acGeo" value="${esc(state.geo)}"></div>
+          <div class="field"><label>Заголовок Hero</label><input class="input" id="acTitle" value="${esc(state.heroTitle)}"></div>
+          <div class="field"><label>Телефон (текст)</label><input class="input" id="acPhone" value="${esc(state.contacts.phone)}"></div>
+          <div class="field"><label>Telegram URL</label><input class="input" id="acTg" value="${esc(state.contacts.telegram)}"></div>
+          <div class="field"><label>Instagram URL</label><input class="input" id="acIg" value="${esc(state.contacts.instagram)}"></div>
+        </div>
+        <div class="field"><label>Подзаголовок Hero</label><textarea class="textarea" id="acSub">${esc(state.heroSubtitle)}</textarea></div>
+        <button type="submit" class="btn btn-accent btn-sm">Сохранить тексты и контакты</button>
+      </form>`;
+  }
+
+  function renderAdminTheme(){
+    const v = state.themeVars;
+    document.getElementById('admTheme').innerHTML = `
+      <form class="card" id="admThemeForm">
+        <h3>Цветовые переменные сайта</h3>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label>Акцентный розовый</label><input type="color" class="input" style="height:44px;padding:4px" id="atAccent" value="${esc(v.accent)}"></div>
+          <div class="field"><label>Фон светлой темы</label><input type="color" class="input" style="height:44px;padding:4px" id="atLight" value="${esc(v.bgLight)}"></div>
+          <div class="field"><label>Фон тёмной темы</label><input type="color" class="input" style="height:44px;padding:4px" id="atDark" value="${esc(v.bgDark)}"></div>
+          <div class="field"><label>Скругление (px)</label><input type="number" min="0" max="20" class="input" id="atRadius" value="${esc(v.radius)}"></div>
+        </div>
+        <div class="chip-row">
+          <button type="submit" class="btn btn-accent btn-sm">Применить тему</button>
+          <button type="button" class="btn btn-sm" id="atResetBtn">Сбросить цвета</button>
+        </div>
+      </form>`;
+  }
+
+  function renderAdminSystem(){
+    document.getElementById('admSystem').innerHTML = `
+      <div class="grid-2" style="gap:16px">
+        <form class="card" id="admTgForm">
+          <h3>Интеграция Telegram Bot API</h3>
+          <div class="alert alert-accent" style="font-size:.8rem">
+            <strong>Важно для продакшена:</strong> не храните реальный токен бота в публичном JS-коде — в продакшене перенесите отправку в серверный прокси / Cloudflare Worker.
+          </div>
+          <div class="field"><label>Bot Token</label><input class="input" id="atgToken" value="${esc(state.telegram?.botToken || '')}" placeholder="123456:ABC-DEF..."></div>
+          <div class="field">
+            <label>Chat ID</label>
+            <input class="input" id="atgChat" value="${esc(state.telegram?.chatId || '')}" placeholder="Числовой ID, например 123456789">
+            <span class="muted" style="font-size:.78rem">Укажите числовой ID получателя (не ссылку <code>t.me/...</code>). Нажмите <code>/start</code> в <code>@GRIDPINK_BOT</code> и узнайте свой ID через <code>@userinfobot</code>.</span>
+          </div>
+          <button type="submit" class="btn btn-accent btn-sm">Сохранить настройки Telegram</button>
+        </form>
+
+        <div class="card">
+          <h3>Экспорт / Импорт JSON и Сброс</h3>
+          <div class="chip-row">
+            <button type="button" class="btn btn-primary btn-sm" id="exportJsonBtn">Скачать JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer">Импорт JSON<input type="file" id="importJsonFile" accept=".json" style="display:none"></label>
+            <button type="button" class="btn btn-sm" id="fullResetBtn" style="border-color:var(--accent);color:var(--accent)">Полный сброс</button>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label>Или вставьте JSON вручную</label>
+            <textarea class="textarea mono" id="importJsonText" style="font-size:.75rem" placeholder='{"brand":"GRID.PINK",...}'></textarea>
+          </div>
+          <button type="button" class="btn btn-sm" id="applyJsonTextBtn">Применить JSON из поля</button>
+        </div>
+      </div>`;
+  }
+
+  /* Event Bindings */
+  document.getElementById('themeToggle').onclick = () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+  document.getElementById('burgerBtn').onclick = () => document.getElementById('mainNav').classList.toggle('open');
+  document.querySelectorAll('#mainNav a').forEach(a => a.onclick = () => document.getElementById('mainNav').classList.remove('open'));
+
+  /* Calculator */
+  document.getElementById('calcTaskChips').onclick = e => {
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    document.querySelectorAll('#calcTaskChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    calcState.task = btn.dataset.task;
+    calcState.taskLabel = btn.textContent.trim();
+    const min = Number(btn.dataset.min || 2000);
+    if(calcState.budget < min) calcState.budget = min;
+    renderCalculator();
+  };
+  document.getElementById('calcSpeedChips').onclick = e => {
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    document.querySelectorAll('#calcSpeedChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    calcState.speed = btn.dataset.speed;
+    renderCalculator();
+  };
+  document.getElementById('calcBudget').oninput = e => {
+    calcState.budget = Number(e.target.value);
+    renderCalculator();
+  };
+  document.querySelectorAll('.calc-preset').forEach(b => b.onclick = () => {
+    calcState.budget = Number(b.dataset.val);
+    renderCalculator();
+  });
+  document.getElementById('calcApplyBtn').onclick = () => {
+    document.getElementById('ordBudget').value = calcState.budget;
+    document.getElementById('ordComment').value = `Задача: ${calcState.taskLabel}, срок: ${calcState.speed === 'fast' ? 'Срочно (1–2 дня)' : 'Стандарт'}, ориентир ${fmtRub(calcState.budget)}.`;
+    location.hash = '#order';
+    document.getElementById('ordName').focus();
+  };
+
+  /* Tariffs selection */
+  document.getElementById('tariffsGrid').onclick = e => {
+    const btn = e.target.closest('[data-choose-tariff]');
+    if(!btn) return;
+    const t = state.tariffs.find(x => x.id === btn.dataset.chooseTariff);
+    if(!t) return;
+    state.clientData.selectedTariff = t.title;
+    saveState();
+    renderTariffs();
+    document.getElementById('ordBudget').value = t.price;
+    document.getElementById('ordComment').value = `Выбран тариф «${t.title}» (от ${fmtRub(t.price)}).`;
+    showToast(`Тариф «${t.title}» выбран и сохранён в кабинете`);
+  };
+
+  /* Checklist */
+  document.getElementById('checklistGrid').onchange = e => {
+    const id = e.target.dataset.checkId;
+    if(!id) return;
+    const item = state.checklist.find(i => i.id === id);
+    if(item){ item.done = e.target.checked; saveState(); renderChecklist(); }
+  };
+  document.getElementById('resetChecklistBtn').onclick = () => {
+    state.checklist.forEach(i => i.done = false);
+    saveState(); renderChecklist(); showToast('Чек-лист сброшен');
+  };
+
+  /* Portfolio filters & quick admin link */
+  document.getElementById('portfolioFilters').onclick = e => {
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    document.querySelectorAll('#portfolioFilters .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderPortfolio();
+  };
+  document.getElementById('openAdminPortfolioBtn').onclick = () => openCabinet('admPortfolio');
+
+  /* Training CTA */
+  document.getElementById('enrollTrainingBtn').onclick = () => {
+    document.getElementById('ordBudget').value = 3500;
+    document.getElementById('ordComment').value = 'Хочу записаться на обучение «Создай сам».';
+    location.hash = '#order';
+    document.getElementById('ordName').focus();
+  };
+
+  /* Order form */
+  document.getElementById('orderForm').onsubmit = submitOrder;
+  document.getElementById('ordDirectTgBtn').onclick = () => {
+    const name = document.getElementById('ordName').value.trim() || 'Клиент';
+    const budget = document.getElementById('ordBudget').value || '2000';
+    const comment = document.getElementById('ordComment').value.trim() || 'Нужна консультация по сайту';
+    const msg = `Здравствуйте! Меня зовут ${name}. Бюджет: ${budget} ₽. Задача: ${comment}`;
+    window.open(`${state.contacts.telegram}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  };
+
+  /* Cabinet triggers */
+  document.getElementById('openCabinetBtn').onclick = () => openCabinet();
+  document.getElementById('closeCabinetBtn').onclick = closeCabinet;
+  document.getElementById('cabinetModal').onclick = e => { if(e.target.id === 'cabinetModal') closeCabinet(); };
+  document.getElementById('logoutBtn').onclick = () => {
+    saveSession(null); updateCabinetHeader(); renderCabinet(); showToast('Вы вышли из кабинета');
+  };
+  document.getElementById('loginForm').onsubmit = e => {
+    e.preventDefault();
+    const login = document.getElementById('loginInput').value.trim();
+    const pass = document.getElementById('passInput').value;
+    const hash = sha256(pass);
+    const user = state.users.find(u => u.login === login && u.passHash === hash);
+    if(!user){ showToast('Неверный логин или пароль'); return; }
+    saveSession({login: user.login, role: user.role});
+    updateCabinetHeader();
+    renderCabinet();
+    showToast(`Вход выполнен: ${user.login}`);
+  };
+
+  /* Admin delegation */
+  document.getElementById('adminTabs').onclick = e => {
+    const btn = e.target.closest('.tab-btn');
+    if(btn) renderAdminTabs(btn.dataset.tab);
+  };
+
+  document.getElementById('adminView').addEventListener('change', e => {
+    if(e.target.dataset.reqStatus){
+      const r = state.requests.find(x => x.id === e.target.dataset.reqStatus);
+      if(r){ r.status = e.target.value; saveState(); showToast('Статус обновлён'); }
+    }
+    if(e.target.id === 'importJsonFile' && e.target.files[0]){
+      const reader = new FileReader();
+      reader.onload = ev => importJsonString(ev.target.result);
+      reader.readAsText(e.target.files[0]);
+    }
+  });
+
+  document.getElementById('adminView').addEventListener('click', e => {
+    const t = e.target;
+    if(t.dataset.delReq){
+      state.requests = state.requests.filter(x => x.id !== t.dataset.delReq);
+      saveState(); renderAdminRequests(); showToast('Заявка удалена');
+    }
+    if(t.dataset.toggleHonor){
+      const p = state.portfolio.find(x => x.id === t.dataset.toggleHonor);
+      if(p){ p.honor = !p.honor; saveState(); renderPortfolio(); renderAdminPortfolio(); }
+    }
+    if(t.dataset.delPort){
+      state.portfolio = state.portfolio.filter(x => x.id !== t.dataset.delPort);
+      saveState(); renderPortfolio(); renderAdminPortfolio(); showToast('Кейс удалён');
+    }
+    if(t.dataset.editPort){
+      const p = state.portfolio.find(x => x.id === t.dataset.editPort);
+      if(p){
+        document.getElementById('apId').value = p.id;
+        document.getElementById('apTitle').value = p.title;
+        document.getElementById('apFormat').value = p.format;
+        document.getElementById('apNiche').value = p.niche;
+        document.getElementById('apBudget').value = p.budget;
+        document.getElementById('apResult').value = p.result;
+        document.getElementById('apUrl').value = p.url || '';
+        document.getElementById('apHonor').checked = !!p.honor;
+      }
+    }
+    if(t.id === 'apClearBtn'){ document.getElementById('admAddPortForm').reset(); document.getElementById('apId').value = ''; }
+    if(t.dataset.saveTariff !== undefined){
+      const i = Number(t.dataset.saveTariff);
+      const item = state.tariffs[i];
+      item.title = document.querySelector(`[data-tf-title="${i}"]`).value.trim();
+      item.price = Number(document.querySelector(`[data-tf-price="${i}"]`).value || 2000);
+      item.tag = document.querySelector(`[data-tf-tag="${i}"]`).value.trim();
+      item.desc = document.querySelector(`[data-tf-desc="${i}"]`).value.trim();
+      saveState(); renderTariffs(); showToast('Тариф сохранён');
+    }
+    if(t.dataset.delTariff !== undefined){
+      state.tariffs.splice(Number(t.dataset.delTariff), 1);
+      saveState(); renderTariffs(); renderAdminTariffs(); showToast('Тариф удалён');
+    }
+    if(t.id === 'addTariffBtn'){
+      state.tariffs.push({id:'t'+Date.now(), title:'Новый тариф', price:2000, tag:'Новый', desc:'Описание услуги', features:['Адаптив','Форма заявки']});
+      saveState(); renderTariffs(); renderAdminTariffs();
+    }
+    if(t.id === 'atResetBtn'){
+      state.themeVars = defaultState().themeVars;
+      saveState(); applyThemeVars(); renderAdminTheme(); showToast('Цвета сброшены');
+    }
+    if(t.id === 'exportJsonBtn'){
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gridpink-state.json';
+      a.click();
+    }
+    if(t.id === 'applyJsonTextBtn'){
+      importJsonString(document.getElementById('importJsonText').value);
+    }
+    if(t.id === 'fullResetBtn'){
+      if(confirm('Сбросить все настройки, заявки и портфолио к исходному состоянию?')){
+        state = defaultState();
+        saveState(); applyThemeVars(); renderAll(); renderAdminTabs('admRequests');
+        showToast('Состояние сброшено');
+      }
+    }
+  });
+
+  document.getElementById('adminView').addEventListener('submit', e => {
+    e.preventDefault();
+    if(e.target.id === 'admAddPortForm'){
+      const id = document.getElementById('apId').value;
+      const obj = {
+        id: id || 'p_' + Date.now(),
+        title: document.getElementById('apTitle').value.trim(),
+        format: document.getElementById('apFormat').value,
+        niche: document.getElementById('apNiche').value.trim(),
+        budget: document.getElementById('apBudget').value.trim(),
+        result: document.getElementById('apResult').value.trim(),
+        url: document.getElementById('apUrl').value.trim(),
+        honor: document.getElementById('apHonor').checked
+      };
+      const idx = state.portfolio.findIndex(x => x.id === obj.id);
+      if(idx >= 0) state.portfolio[idx] = obj; else state.portfolio.unshift(obj);
+      saveState(); renderPortfolio(); renderAdminPortfolio(); showToast('Кейс сохранён');
+    }
+    if(e.target.id === 'admContentForm'){
+      state.brand = document.getElementById('acBrand').value.trim() || 'GRID.PINK';
+      state.geo = document.getElementById('acGeo').value.trim();
+      state.heroTitle = document.getElementById('acTitle').value.trim();
+      state.heroSubtitle = document.getElementById('acSub').value.trim();
+      state.contacts.phone = document.getElementById('acPhone').value.trim();
+      state.contacts.phoneHref = 'tel:' + state.contacts.phone.replace(/[^+\d]/g,'');
+      state.contacts.telegram = document.getElementById('acTg').value.trim();
+      state.contacts.instagram = document.getElementById('acIg').value.trim();
+      saveState(); renderBrandAndContacts(); showToast('Тексты и контакты обновлены');
+    }
+    if(e.target.id === 'admThemeForm'){
+      state.themeVars = {
+        accent: document.getElementById('atAccent').value,
+        bgLight: document.getElementById('atLight').value,
+        bgDark: document.getElementById('atDark').value,
+        radius: Number(document.getElementById('atRadius').value || 6)
+      };
+      saveState(); applyThemeVars(); showToast('Переменные темы обновлены');
+    }
+    if(e.target.id === 'admTgForm'){
+      state.telegram = {
+        botToken: document.getElementById('atgToken').value.trim(),
+        chatId: document.getElementById('atgChat').value.trim()
+      };
+      saveState(); showToast('Настройки Telegram сохранены');
+    }
+  });
+
+  function importJsonString(str){
+    try{
+      const parsed = JSON.parse(str);
+      state = Object.assign(defaultState(), parsed);
+      saveState(); applyThemeVars(); renderAll(); renderAdminTabs('admRequests');
+      showToast('JSON импортирован');
+    }catch(err){
+      showToast('Ошибка: некорректный JSON');
+    }
+  }
+
+  function renderAll(){
+    renderBrandAndContacts();
+    renderCalculator();
+    renderTariffs();
+    renderChecklist();
+    renderPortfolio();
+    updateCabinetHeader();
+  }
+
+  applyTheme();
+  applyThemeVars();
+  renderAll();
+})();
+</script>
+</body>
+</html>
